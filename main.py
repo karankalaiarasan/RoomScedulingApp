@@ -1,3 +1,5 @@
+# Update 1 - Firebase login added
+
 import json
 from urllib.parse import parse_qs
 from wsgiref.simple_server import make_server

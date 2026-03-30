@@ -49,6 +49,7 @@ async function loadRooms() {
 
       const roomBtn = document.createElement("button");
       roomBtn.textContent = room.name;
+      roomBtn.classList.add("btn-primary");
       roomBtn.addEventListener("click", () => {
         loadRoomDetails(room.name);
       });
@@ -60,6 +61,7 @@ async function loadRooms() {
 
       const deleteBtn = document.createElement("button");
       deleteBtn.textContent = "Delete Room";
+      deleteBtn.classList.add("btn-danger");
       deleteBtn.addEventListener("click", async () => {
         if (!window.currentUser) {
           alert("You must be logged in.");
@@ -174,7 +176,10 @@ async function loadRoomDetails(roomName) {
           day.bookings.forEach((booking) => {
             const block = document.createElement("div");
             block.className = "calendar-booking-block";
-            block.textContent = `${booking.startTime} - ${booking.endTime} (${booking.userEmail})`;
+           block.innerHTML = `
+  <div>${booking.startTime} - ${booking.endTime}</div>
+  <div style="font-size:12px; font-weight:500; margin-top:4px;">${booking.userEmail}</div>
+`;
             dayCard.appendChild(block);
           });
         }
@@ -226,6 +231,7 @@ function createBookingListItem(booking, reloadFn) {
 
   const editBtn = document.createElement("button");
   editBtn.textContent = "Edit";
+  editBtn.classList.add("btn-edit");
   editBtn.addEventListener("click", () => {
     if (!window.currentUser) {
       alert("You must be logged in.");

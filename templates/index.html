@@ -7,94 +7,183 @@
     <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-    <div class="container">
-        <div class="top-banner">
-    <h1>Room Scheduler</h1>
-    <p>Room booking, editing, occupancy tracking, availability, and calendar view</p>
-</div>
-       <section class="card">
-    <h2>Login</h2>
+    <div class="page-shell">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">RS</div>
+                <div>
+                    <h2>Room Scheduler</h2>
+                    <p>Booking Dashboard</p>
+                </div>
+            </div>
 
-    <button id="google-login-btn" class="btn-primary">
-        🔐 Login with Google
-    </button>
+            <nav class="side-nav">
+                <a href="#auth-card">Authentication</a>
+                <a href="#room-card">Rooms</a>
+                <a href="#booking-card">Bookings</a>
+                <a href="#filter-card">Day Filter</a>
+                <a href="#details-card">Room Details</a>
+            </nav>
 
-    <button id="logout-btn" class="btn-danger" style="display:none;">
-        🚪 Logout
-    </button>
+            <div class="side-note">
+                Manage rooms, bookings, occupancy, earliest free time, and calendar view.
+            </div>
+        </aside>
 
-    <p id="user-info">Not logged in</p>
-</section>
-        <section class="card">
-            <h2>Add Room</h2>
-            <form id="room-form">
-                <input type="text" id="room-name" placeholder="Enter room name" required>
-                <button type="submit">Add Room</button>
-            </form>
-            <p id="room-message"></p>
-        </section>
+        <main class="main-content">
+            <section class="hero">
+                <div>
+                    <h1>Room Scheduler</h1>
+                    <p>Professional room booking, editing, occupancy tracking, and availability management.</p>
+                </div>
+                <div class="hero-badge">Griffith Assignment Project</div>
+            </section>
 
-        <section class="card">
-            <h2>Book a Room</h2>
-            <form id="booking-form">
-                <input type="text" id="booking-room-name" placeholder="Room name" required>
-                <input type="date" id="booking-date" required>
-                <input type="time" id="booking-start-time" required>
-                <input type="time" id="booking-end-time" required>
-                <button type="submit">Book Room</button>
-            </form>
-            <p id="booking-message"></p>
-        </section>
+            <div class="grid-two">
+                <section class="card" id="auth-card">
+                    <div class="card-head">
+                        <div>
+                            <h2>Authentication</h2>
+                            <p class="muted">Sign in to manage rooms and bookings.</p>
+                        </div>
+                    </div>
 
-        <section class="card">
-            <h2>Available Rooms</h2>
-            <button id="refresh-btn">Refresh Rooms</button>
-            <ul id="room-list"></ul>
-        </section>
+                    <div class="button-row">
+                        <button id="google-login-btn" class="btn-primary">🔐 Login with Google</button>
+                        <button id="logout-btn" class="btn-danger" style="display:none;">🚪 Logout</button>
+                    </div>
 
-        <section class="card">
-            <h2>My Bookings on All Rooms</h2>
-            <button id="load-my-bookings-btn">Load My Bookings</button>
-            <ul id="my-bookings-list"></ul>
-        </section>
+                    <p id="user-info" class="status-line">Not logged in</p>
+                </section>
 
-        <section class="card">
-            <h2>My Bookings on a Specific Room</h2>
-            <form id="my-room-bookings-form">
-                <input type="text" id="my-room-name" placeholder="Enter room name" required>
-                <button type="submit">Load Room Bookings</button>
-            </form>
-            <ul id="my-room-bookings-list"></ul>
-        </section>
+                <section class="card" id="room-card">
+                    <div class="card-head">
+                        <div>
+                            <h2>Add Room</h2>
+                            <p class="muted">Create a new room for scheduling.</p>
+                        </div>
+                    </div>
 
-        <section class="card">
-            <h2>Filter Bookings by Day</h2>
-            <form id="day-filter-form">
-                <input type="date" id="filter-date" required>
-                <button type="submit">Show Bookings</button>
-            </form>
-            <ul id="day-bookings-list"></ul>
-        </section>
+                    <form id="room-form" class="form-grid">
+                        <input type="text" id="room-name" placeholder="Enter room name" required>
+                        <button type="submit" class="btn-primary">Add Room</button>
+                    </form>
 
-        <section class="card">
-            <h2>Room Details</h2>
-            <p id="selected-room-name">Click a room to view details.</p>
+                    <p id="room-message" class="status-line"></p>
+                </section>
+            </div>
 
-            <h3>All Bookings for This Room</h3>
-            <ul id="room-details-bookings-list"></ul>
+            <div class="grid-two">
+                <section class="card" id="booking-card">
+                    <div class="card-head">
+                        <div>
+                            <h2>Book a Room</h2>
+                            <p class="muted">Choose room, day, and timeslot.</p>
+                        </div>
+                    </div>
 
-            <h3>Occupancy for Next 5 Days</h3>
-            <ul id="room-occupancy-list"></ul>
+                    <form id="booking-form" class="form-grid form-grid-2">
+                        <input type="text" id="booking-room-name" placeholder="Room name" required>
+                        <input type="date" id="booking-date" required>
+                        <input type="time" id="booking-start-time" required>
+                        <input type="time" id="booking-end-time" required>
+                        <button type="submit" class="btn-primary span-all">Book Room</button>
+                    </form>
 
-            <h3>Earliest Free Time in Next 5 Days</h3>
-            <ul id="room-earliest-free-list"></ul>
+                    <p id="booking-message" class="status-line"></p>
+                </section>
 
-            <h3>Calendar View for Next 5 Days</h3>
-            <div id="room-calendar-view"></div>
-        </section>
+                <section class="card" id="filter-card">
+                    <div class="card-head">
+                        <div>
+                            <h2>Filter by Day</h2>
+                            <p class="muted">See all room bookings for one selected day.</p>
+                        </div>
+                    </div>
+
+                    <form id="day-filter-form" class="form-grid">
+                        <input type="date" id="filter-date" required>
+                        <button type="submit" class="btn-primary">Show Bookings</button>
+                    </form>
+
+                    <ul id="day-bookings-list" class="clean-list"></ul>
+                </section>
+            </div>
+
+            <section class="card">
+                <div class="card-head">
+                    <div>
+                        <h2>Available Rooms</h2>
+                        <p class="muted">Click a room to view bookings, occupancy, free time, and calendar.</p>
+                    </div>
+                    <button id="refresh-btn" class="btn-primary">Refresh Rooms</button>
+                </div>
+
+                <ul id="room-list" class="clean-list"></ul>
+            </section>
+
+            <div class="grid-two">
+                <section class="card">
+                    <div class="card-head">
+                        <div>
+                            <h2>My Bookings</h2>
+                            <p class="muted">All bookings created by the current user.</p>
+                        </div>
+                        <button id="load-my-bookings-btn" class="btn-primary">Load My Bookings</button>
+                    </div>
+
+                    <ul id="my-bookings-list" class="clean-list"></ul>
+                </section>
+
+                <section class="card">
+                    <div class="card-head">
+                        <div>
+                            <h2>My Bookings by Room</h2>
+                            <p class="muted">Filter your bookings to a single room.</p>
+                        </div>
+                    </div>
+
+                    <form id="my-room-bookings-form" class="form-grid">
+                        <input type="text" id="my-room-name" placeholder="Enter room name" required>
+                        <button type="submit" class="btn-primary">Load Room Bookings</button>
+                    </form>
+
+                    <ul id="my-room-bookings-list" class="clean-list"></ul>
+                </section>
+            </div>
+
+            <section class="card" id="details-card">
+                <div class="card-head">
+                    <div>
+                        <h2>Room Details</h2>
+                        <p id="selected-room-name" class="muted">Click a room to view details.</p>
+                    </div>
+                </div>
+
+                <div class="details-grid">
+                    <div class="mini-card">
+                        <h3>All Bookings for This Room</h3>
+                        <ul id="room-details-bookings-list" class="clean-list"></ul>
+                    </div>
+
+                    <div class="mini-card">
+                        <h3>Occupancy for Next 5 Days</h3>
+                        <ul id="room-occupancy-list" class="clean-list"></ul>
+                    </div>
+
+                    <div class="mini-card">
+                        <h3>Earliest Free Time in Next 5 Days</h3>
+                        <ul id="room-earliest-free-list" class="clean-list"></ul>
+                    </div>
+
+                    <div class="mini-card">
+                        <h3>Calendar View for Next 5 Days</h3>
+                        <div id="room-calendar-view"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
     </div>
-
-
 
     <script>
         const FIREBASE_CONFIG = JSON.parse("__FIREBASE_CONFIG__");

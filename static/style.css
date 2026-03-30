@@ -2,250 +2,431 @@
     box-sizing: border-box;
 }
 
+:root {
+    --bg: #eef3fb;
+    --sidebar: #0f172a;
+    --sidebar-soft: #1e293b;
+    --card: rgba(255, 255, 255, 0.88);
+    --card-solid: #ffffff;
+    --text: #111827;
+    --muted: #6b7280;
+    --line: #e5e7eb;
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --danger: #dc2626;
+    --danger-hover: #b91c1c;
+    --edit: #f59e0b;
+    --edit-hover: #d97706;
+    --radius: 20px;
+    --shadow: 0 20px 40px rgba(15, 23, 42, 0.10);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     margin: 0;
     font-family: Arial, sans-serif;
-    background: #f3f4f6;
-    color: #1f2937;
+    background:
+        radial-gradient(circle at top left, #dbeafe 0%, transparent 30%),
+        radial-gradient(circle at bottom right, #e0e7ff 0%, transparent 28%),
+        var(--bg);
+    color: var(--text);
 }
 
-.container {
-    max-width: 1200px;
-    margin: 30px auto;
-    padding: 20px;
+.page-shell {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    min-height: 100vh;
 }
 
-h1 {
-    margin-bottom: 8px;
-    font-size: 40px;
-}
-
-h2 {
-    margin-top: 0;
-    margin-bottom: 16px;
-    font-size: 24px;
-}
-
-h3 {
-    margin-top: 24px;
-    margin-bottom: 12px;
-    font-size: 20px;
-}
-
-h4 {
-    margin: 0 0 12px 0;
-    font-size: 18px;
-}
-
-p {
-    line-height: 1.5;
-}
-
-.card {
-    background: #ffffff;
-    border-radius: 18px;
-    padding: 24px;
-    margin-top: 24px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
-}
-
-form {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    align-items: center;
-}
-
-input,
-button {
-    font-size: 16px;
-    border-radius: 12px;
-}
-
-input {
-    padding: 12px 14px;
-    border: 1px solid #d1d5db;
-    background: #fff;
-    min-width: 180px;
-}
-
-input:focus {
-    outline: none;
-    border-color: #2563eb;
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
-}
-
-button {
-    padding: 12px 18px;
-    border: none;
-    background: #2563eb;
+.sidebar {
+    background: linear-gradient(180deg, var(--sidebar), #111827);
     color: white;
-    font-weight: 600;
-    cursor: pointer;
+    padding: 28px 22px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    border-right: 1px solid rgba(255,255,255,0.06);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 28px;
+}
+
+.brand-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    font-weight: 800;
+    font-size: 18px;
+    box-shadow: 0 10px 20px rgba(37, 99, 235, 0.35);
+}
+
+.brand h2 {
+    margin: 0;
+    font-size: 22px;
+}
+
+.brand p {
+    margin: 4px 0 0;
+    color: #cbd5e1;
+    font-size: 14px;
+}
+
+.side-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.side-nav a {
+    text-decoration: none;
+    color: #e5e7eb;
+    background: rgba(255,255,255,0.05);
+    padding: 12px 14px;
+    border-radius: 14px;
     transition: 0.2s ease;
 }
 
-button:hover {
-    background: #1d4ed8;
-    transform: translateY(-1px);
+.side-nav a:hover {
+    background: rgba(255,255,255,0.12);
+    transform: translateX(3px);
 }
 
-button:disabled {
-    background: #93c5fd;
-    cursor: not-allowed;
-    transform: none;
-}
-
-ul {
-    margin: 16px 0 0 0;
-    padding-left: 20px;
-}
-
-li {
-    margin: 12px 0;
+.side-note {
+    margin-top: 26px;
+    color: #cbd5e1;
+    font-size: 14px;
     line-height: 1.6;
-}
-
-#room-list li,
-#my-bookings-list li,
-#my-room-bookings-list li,
-#day-bookings-list li,
-#room-details-bookings-list li,
-#room-occupancy-list li,
-#room-earliest-free-list li {
-    background: #f9fafb;
-    border: 1px solid #e5e7eb;
+    background: rgba(255,255,255,0.05);
+    padding: 14px;
     border-radius: 14px;
-    padding: 14px 16px;
-    list-style: none;
-    margin-left: -20px;
 }
 
-#room-list button,
-#my-bookings-list button,
-#my-room-bookings-list button {
-    margin-left: 10px;
-    margin-top: 8px;
+.main-content {
+    padding: 28px;
 }
 
-#user-info,
-#room-message,
-#booking-message,
-#edit-message {
-    margin-top: 12px;
-    font-weight: 600;
-}
-
-#room-message:empty,
-#booking-message:empty,
-#edit-message:empty {
-    display: none;
-}
-
-.calendar-day-card {
-    background: #f9fafb;
-    border: 1px solid #e5e7eb;
-    border-radius: 16px;
-    padding: 16px;
-    margin: 14px 0;
-}
-
-.calendar-booking-block {
-    margin-top: 10px;
-    padding: 10px 12px;
-    background: #dbeafe;
-    border-left: 5px solid #2563eb;
-    border-radius: 10px;
-    font-weight: 500;
-}
-
-#room-calendar-view {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 16px;
-    margin-top: 12px;
-}
-
-.section-subtitle {
-    color: #6b7280;
-    margin-top: -4px;
-    margin-bottom: 10px;
-}
-
-.top-banner {
+.hero {
     background: linear-gradient(135deg, #2563eb, #1e40af);
     color: white;
-    border-radius: 20px;
-    padding: 28px;
-    box-shadow: 0 10px 24px rgba(37, 99, 235, 0.25);
+    border-radius: 28px;
+    padding: 28px 30px;
+    box-shadow: 0 18px 34px rgba(37, 99, 235, 0.28);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
 }
 
-.top-banner h1,
-.top-banner p {
+.hero h1 {
     margin: 0;
+    font-size: 40px;
+    letter-spacing: -0.6px;
 }
 
-.top-banner p {
-    margin-top: 8px;
+.hero p {
+    margin: 10px 0 0;
+    max-width: 720px;
     opacity: 0.95;
-    font-size: 15px;
+    line-height: 1.5;
+}
+
+.hero-badge {
+    background: rgba(255,255,255,0.16);
+    border: 1px solid rgba(255,255,255,0.18);
+    padding: 12px 16px;
+    border-radius: 999px;
+    font-weight: 700;
+    white-space: nowrap;
 }
 
 .grid-two {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 24px;
+    margin-top: 24px;
 }
 
-@media (max-width: 900px) {
-    .grid-two {
-        grid-template-columns: 1fr;
-    }
-
-    form {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    input,
-    button {
-        width: 100%;
-    }
+.card {
+    margin-top: 24px;
+    background: var(--card);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255,255,255,0.45);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 24px;
+    transition: all 0.25s ease;
 }
-/* ===== BUTTON TYPES ===== */
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 24px 46px rgba(15, 23, 42, 0.14);
+}
+
+.details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-top: 8px;
+}
+
+.mini-card {
+    background: var(--card-solid);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 18px;
+}
+
+.card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 14px;
+}
+
+h2 {
+    margin: 0;
+    font-size: 28px;
+}
+
+h3 {
+    margin: 0 0 12px;
+    font-size: 20px;
+}
+
+.muted,
+.status-line {
+    color: var(--muted);
+    margin-top: 8px;
+    line-height: 1.5;
+}
+
+.button-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+    align-items: center;
+}
+
+.form-grid-2 {
+    grid-template-columns: 1fr 1fr;
+}
+
+.span-all {
+    grid-column: 1 / -1;
+}
+
+input,
+button {
+    font-size: 15px;
+    border-radius: 14px;
+}
+
+input {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #d1d5db;
+    background: white;
+    color: var(--text);
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14);
+}
+
+button {
+    border: none;
+    padding: 12px 18px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+button:hover {
+    transform: translateY(-1px);
+}
+
+button:active {
+    transform: scale(0.97);
+}
 
 .btn-primary {
-    background: #2563eb;
+    background: var(--primary);
     color: white;
 }
 
 .btn-primary:hover {
-    background: #1d4ed8;
+    background: var(--primary-hover);
 }
 
 .btn-danger {
-    background: #dc2626;
+    background: var(--danger);
     color: white;
 }
 
 .btn-danger:hover {
-    background: #b91c1c;
+    background: var(--danger-hover);
 }
 
 .btn-edit {
-    background: #f59e0b;
+    background: var(--edit);
     color: white;
 }
 
 .btn-edit:hover {
-    background: #d97706;
+    background: var(--edit-hover);
 }
 
-button {
-    padding: 10px 16px;
-    border-radius: 10px;
-    border: none;
-    font-weight: 600;
-    cursor: pointer;
+.clean-list {
+    list-style: none;
+    padding: 0;
+    margin: 14px 0 0;
+}
+
+.clean-list li {
+    background: #f9fafb;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    line-height: 1.6;
     transition: 0.2s ease;
+}
+
+.clean-list li:hover {
+    background: #f1f5ff;
+}
+
+#room-list li,
+#my-bookings-list li,
+#my-room-bookings-list li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+#room-list li {
+    cursor: pointer;
+}
+
+#room-list li:hover {
+    background: #e0ecff;
+    border-color: var(--primary);
+}
+
+#room-list span {
+    color: var(--muted);
+}
+
+#room-list button,
+#my-bookings-list button,
+#my-room-bookings-list button {
+    margin-right: 6px;
+}
+
+
+#room-calendar-view {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 16px;
+    margin-top: 12px;
+}
+
+.calendar-day-card {
+    background: white;
+    border: 1px solid #dbe3f0;
+    border-radius: 18px;
+    padding: 16px;
+    min-height: 220px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+}
+
+.calendar-day-card h4 {
+    margin: 0 0 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e5e7eb;
+    font-size: 18px;
+    color: #1f2937;
+}
+
+.calendar-booking-block {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: #e8f0fe;
+    color: #174ea6;
+    border-left: 5px solid #1a73e8;
+    font-size: 14px;
+    line-height: 1.5;
+    font-weight: 600;
+}
+
+.calendar-day-card p {
+    color: #6b7280;
+    margin-top: 12px;
+    font-size: 14px;
+}
+@media (max-width: 1100px) {
+    .page-shell {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        position: relative;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .main-content {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 900px) {
+    .grid-two,
+    .details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-grid,
+    .form-grid-2 {
+        grid-template-columns: 1fr;
+    }
+
+    .span-all {
+        grid-column: auto;
+    }
+
+    .card-head,
+    .hero {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
 }

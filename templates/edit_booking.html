@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Booking</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Edit Booking</h1>
+
+        <section class="card">
+            <form id="edit-booking-form">
+                <input type="text" id="room-name" value="__ROOM_NAME__" required>
+                <input type="date" id="date" value="__DATE__" required>
+                <input type="time" id="start-time" value="__START_TIME__" required>
+                <input type="time" id="end-time" value="__END_TIME__" required>
+
+                <input type="hidden" id="original-room-name" value="__ROOM_NAME__">
+                <input type="hidden" id="original-date" value="__DATE__">
+                <input type="hidden" id="booking-id" value="__BOOKING_ID__">
+                <input type="hidden" id="user-email" value="__USER_EMAIL__">
+
+                <button type="submit">Update Booking</button>
+            </form>
+
+            <p id="edit-message"></p>
+            <p><a href="/">Back to Home</a></p>
+        </section>
+    </div>
+
+    <script>
+        const FIREBASE_CONFIG = JSON.parse("__FIREBASE_CONFIG__");
+    </script>
+    <script src="/static/edit_booking.js"></script>
+</body>
+</html>

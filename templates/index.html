@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Room Scheduler</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="top-banner">
+    <h1>Room Scheduler</h1>
+    <p>Room booking, editing, occupancy tracking, availability, and calendar view</p>
+</div>
+       <section class="card">
+    <h2>Login</h2>
+
+    <button id="google-login-btn" class="btn-primary">
+        🔐 Login with Google
+    </button>
+
+    <button id="logout-btn" class="btn-danger" style="display:none;">
+        🚪 Logout
+    </button>
+
+    <p id="user-info">Not logged in</p>
+</section>
+        <section class="card">
+            <h2>Add Room</h2>
+            <form id="room-form">
+                <input type="text" id="room-name" placeholder="Enter room name" required>
+                <button type="submit">Add Room</button>
+            </form>
+            <p id="room-message"></p>
+        </section>
+
+        <section class="card">
+            <h2>Book a Room</h2>
+            <form id="booking-form">
+                <input type="text" id="booking-room-name" placeholder="Room name" required>
+                <input type="date" id="booking-date" required>
+                <input type="time" id="booking-start-time" required>
+                <input type="time" id="booking-end-time" required>
+                <button type="submit">Book Room</button>
+            </form>
+            <p id="booking-message"></p>
+        </section>
+
+        <section class="card">
+            <h2>Available Rooms</h2>
+            <button id="refresh-btn">Refresh Rooms</button>
+            <ul id="room-list"></ul>
+        </section>
+
+        <section class="card">
+            <h2>My Bookings on All Rooms</h2>
+            <button id="load-my-bookings-btn">Load My Bookings</button>
+            <ul id="my-bookings-list"></ul>
+        </section>
+
+        <section class="card">
+            <h2>My Bookings on a Specific Room</h2>
+            <form id="my-room-bookings-form">
+                <input type="text" id="my-room-name" placeholder="Enter room name" required>
+                <button type="submit">Load Room Bookings</button>
+            </form>
+            <ul id="my-room-bookings-list"></ul>
+        </section>
+
+        <section class="card">
+            <h2>Filter Bookings by Day</h2>
+            <form id="day-filter-form">
+                <input type="date" id="filter-date" required>
+                <button type="submit">Show Bookings</button>
+            </form>
+            <ul id="day-bookings-list"></ul>
+        </section>
+
+        <section class="card">
+            <h2>Room Details</h2>
+            <p id="selected-room-name">Click a room to view details.</p>
+
+            <h3>All Bookings for This Room</h3>
+            <ul id="room-details-bookings-list"></ul>
+
+            <h3>Occupancy for Next 5 Days</h3>
+            <ul id="room-occupancy-list"></ul>
+
+            <h3>Earliest Free Time in Next 5 Days</h3>
+            <ul id="room-earliest-free-list"></ul>
+
+            <h3>Calendar View for Next 5 Days</h3>
+            <div id="room-calendar-view"></div>
+        </section>
+    </div>
+
+
+
+    <script>
+        const FIREBASE_CONFIG = JSON.parse("__FIREBASE_CONFIG__");
+    </script>
+    <script type="module" src="/static/firebase-login.js"></script>
+    <script type="module" src="/static/app.js"></script>
+</body>
+</html>

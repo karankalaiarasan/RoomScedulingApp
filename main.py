@@ -1,5 +1,5 @@
 # Booking system implementation
-
+# Edit and delete booking functionality
 import json
 from urllib.parse import parse_qs
 from wsgiref.simple_server import make_server

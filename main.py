@@ -1,9 +1,4 @@
-# Update 6 - Calendar and free time
-# Update 5 - Room details and occupancy
-# Update 4 - Edit and delete booking
-# Update 3 - Booking logic
-# Update 2 - Room creation logic
-# Update 1 - Firebase login added
+# Booking system implementation
 
 import json
 from urllib.parse import parse_qs

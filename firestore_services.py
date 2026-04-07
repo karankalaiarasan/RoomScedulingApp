@@ -2,7 +2,7 @@ import json
 import urllib.request
 import urllib.parse
 import urllib.error
-from datetime import datetime
+from datetime import datetime, timedelta
 from settings import PROJECT_ID, API_KEY
 
 BASE_URL = f"https://firestore.googleapis.com/v1/projects/{PROJECT_ID}/databases/(default)/documents"
@@ -38,6 +38,31 @@ def _timestamp_now():
 
 def _safe_id(value):
     return urllib.parse.quote(str(value).strip())
+
+
+def is_valid_time(t):
+    try:
+        hour, minute = t.split(":")
+        hour = int(hour)
+        minute = int(minute)
+        return len(t) == 5 and 0 <= hour < 24 and 0 <= minute < 60
+    except Exception:
+        return False
+
+
+def is_valid_date(d):
+    try:
+        datetime.strptime(d, "%Y-%m-%d")
+        return True
+    except Exception:
+        return False
+
+
+def _time_to_minutes(time_str):
+    if not is_valid_time(time_str):
+        raise Exception("Invalid time format. Use HH:MM.")
+    hour, minute = time_str.split(":")
+    return int(hour) * 60 + int(minute)
 
 
 def create_room(room_name, created_by):
@@ -88,6 +113,16 @@ def room_exists(room_name):
     return get_room_by_name(room_name) is not None
 
 
+def create_room_safe(room_name, created_by):
+    if not room_name or len(room_name.strip()) < 2:
+        raise Exception("Room name must be at least 2 characters.")
+
+    if room_exists(room_name):
+        raise Exception("Room already exists.")
+
+    return create_room(room_name, created_by)
+
+
 def create_day(room_name, day_value):
     room_id = _safe_id(room_name)
     day_id = _safe_id(day_value)
@@ -133,11 +168,6 @@ def list_bookings_for_room_day(room_name, day_value):
     return bookings
 
 
-def _time_to_minutes(time_str):
-    hour, minute = time_str.split(":")
-    return int(hour) * 60 + int(minute)
-
-
 def booking_overlaps(room_name, day_value, start_time, end_time):
     existing = list_bookings_for_room_day(room_name, day_value)
 
@@ -175,6 +205,28 @@ def create_booking(room_name, day_value, start_time, end_time, user_email):
 
     url = f"{BASE_URL}/rooms/{room_id}/days/{day_id}/bookings/{booking_id}?key={API_KEY}"
     return _request(url, method="PATCH", data=doc)
+
+
+def create_booking_safe(room_name, day_value, start_time, end_time, user_email):
+    if not room_name or len(room_name.strip()) < 2:
+        raise Exception("Room name must be at least 2 characters.")
+
+    if not room_exists(room_name):
+        raise Exception("Room does not exist.")
+
+    if not is_valid_date(day_value):
+        raise Exception("Invalid date format. Use YYYY-MM-DD.")
+
+    if not is_valid_time(start_time) or not is_valid_time(end_time):
+        raise Exception("Invalid time format. Use HH:MM.")
+
+    if _time_to_minutes(start_time) >= _time_to_minutes(end_time):
+        raise Exception("End time must be after start time.")
+
+    if booking_overlaps(room_name, day_value, start_time, end_time):
+        raise Exception("Booking overlaps with an existing booking.")
+
+    return create_booking(room_name, day_value, start_time, end_time, user_email)
 
 
 def list_user_bookings_all_rooms(user_email):
@@ -259,6 +311,19 @@ def get_booking(room_name, day_value, booking_id):
         "userEmail": fields.get("userEmail", {}).get("stringValue", "")
     }
 
+
+def delete_booking_safe(room_name, day_value, booking_id, user_email):
+    booking = get_booking(room_name, day_value, booking_id)
+
+    if not booking:
+        raise Exception("Booking not found.")
+
+    if booking["userEmail"].lower() != user_email.lower():
+        raise Exception("You can only delete your own bookings.")
+
+    return delete_booking(room_name, day_value, booking_id)
+
+
 def room_has_any_bookings(room_name):
     room_id = _safe_id(room_name)
     days_url = f"{BASE_URL}/rooms/{room_id}/days?key={API_KEY}"
@@ -298,19 +363,22 @@ def get_room(room_name):
     }
 
 
-def update_booking(room_name, original_date, booking_id, new_room_name, new_date, new_start_time, new_end_time, user_email):
-    old_booking = get_booking(room_name, original_date, booking_id)
-    if not old_booking:
-        raise Exception("Booking not found.")
+def delete_room_safe(room_name, user_email):
+    if not room_name or len(room_name.strip()) < 2:
+        raise Exception("Invalid room name.")
 
-    if old_booking["userEmail"].lower() != user_email.lower():
-        raise Exception("You can only edit your own bookings.")
+    room = get_room(room_name)
 
-    if booking_overlaps_excluding(new_room_name, new_date, new_start_time, new_end_time, booking_id):
-        raise Exception("Booking overlaps with an existing booking.")
+    if not room:
+        raise Exception("Room not found.")
 
-    delete_booking(room_name, original_date, booking_id)
-    create_booking(new_room_name, new_date, new_start_time, new_end_time, user_email)
+    if room["createdBy"].lower() != user_email.lower():
+        raise Exception("Only the creator can delete this room.")
+
+    if room_has_any_bookings(room_name):
+        raise Exception("Cannot delete room with existing bookings.")
+
+    return delete_room(room_name)
 
 
 def booking_overlaps_excluding(room_name, day_value, start_time, end_time, excluded_booking_id):
@@ -331,10 +399,36 @@ def booking_overlaps_excluding(room_name, day_value, start_time, end_time, exclu
 
     return False
 
-from datetime import datetime, timedelta
 
+def update_booking(room_name, original_date, booking_id, new_room_name, new_date, new_start_time, new_end_time, user_email):
+    old_booking = get_booking(room_name, original_date, booking_id)
 
-from datetime import datetime, timedelta
+    if not old_booking:
+        raise Exception("Booking not found.")
+
+    if old_booking["userEmail"].lower() != user_email.lower():
+        raise Exception("You can only edit your own bookings.")
+
+    if not new_room_name or len(new_room_name.strip()) < 2:
+        raise Exception("Room name must be at least 2 characters.")
+
+    if not room_exists(new_room_name):
+        raise Exception("Room does not exist.")
+
+    if not is_valid_date(new_date):
+        raise Exception("Invalid date format. Use YYYY-MM-DD.")
+
+    if not is_valid_time(new_start_time) or not is_valid_time(new_end_time):
+        raise Exception("Invalid time format. Use HH:MM.")
+
+    if _time_to_minutes(new_start_time) >= _time_to_minutes(new_end_time):
+        raise Exception("End time must be after start time.")
+
+    if booking_overlaps_excluding(new_room_name, new_date, new_start_time, new_end_time, booking_id):
+        raise Exception("Booking overlaps with an existing booking.")
+
+    delete_booking(room_name, original_date, booking_id)
+    create_booking(new_room_name, new_date, new_start_time, new_end_time, user_email)
 
 
 def list_all_bookings_for_day(day_value):
@@ -390,7 +484,7 @@ def _clip_booking_minutes(start_time, end_time, day_start="09:00", day_end="18:0
 def get_room_occupancy_next_5_days(room_name):
     results = []
     today = datetime.now().date()
-    total_work_minutes = 9 * 60  # 09:00–18:00
+    total_work_minutes = 9 * 60
 
     for i in range(5):
         current_day = today + timedelta(days=i)
@@ -413,6 +507,7 @@ def get_room_occupancy_next_5_days(room_name):
         })
 
     return results
+
 
 def get_earliest_free_slots_next_5_days(room_name):
     results = []

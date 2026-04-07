@@ -241,7 +241,7 @@ def app(environ, start_response):
             "calendar": get_room_calendar_next_5_days(room_name)
         })
 
-    # ---------- DEFAULT ----------
+    
     return json_response(start_response, "404 Not Found", {"error": "Route not found"})
 
 

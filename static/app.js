@@ -448,5 +448,4 @@ if (dayFilterForm) {
 if (refreshBtn) {
   refreshBtn.addEventListener("click", loadRooms);
 }
-
 loadRooms();
